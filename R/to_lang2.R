@@ -27,6 +27,12 @@
 #'     \item \code{"prefer_more"} – Prefer formal, fallback to default.
 #'     \item \code{"prefer_less"} – Prefer informal, fallback to default.
 #'   }
+#' @param tag_handling Optional. Specifies how to handle XML/HTML tags:
+#'   \itemize{
+#'     \item \code{"xml"} – Treat input as XML and preserve tags.
+#'     \item \code{"html"} – Treat input as HTML and preserve tags.
+#'   }
+#' @param tag_handling_version Optional. Tag handling engine version. Use \code{"v2"} to enable the new algorithm.
 #' @param glossary_id Optional. Glossary ID for custom translation. Must match the language pair and requires \code{source_lang}.
 #'     Use \code{\link{list_glossaries2}} to retrieve available glossaries.
 #' @param auth_key A string representing the authentication key for the DeepL API Free. 
@@ -59,11 +65,12 @@
 #' 
 toEnglish2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserve_formatting = FALSE,
                        get_detect = FALSE, context = NULL, model_type = NULL, formality = NULL, 
+                       tag_handling = NULL, tag_handling_version = NULL, 
                        glossary_id = NULL, auth_key) {
   
   translate2(text = text, target_lang = "EN", source_lang = source_lang, split_sentences = split_sentences,
              preserve_formatting = preserve_formatting, get_detect = get_detect, context = context, 
-             model_type = model_type, formality = formality, glossary_id = glossary_id, auth_key = auth_key)
+             model_type = model_type, formality = formality, tag_handling = tag_handling, tag_handling_version = tag_handling_version, glossary_id = glossary_id, auth_key = auth_key)
   
 }
 
@@ -96,6 +103,12 @@ toEnglish2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserv
 #'     \item \code{"prefer_more"} – Prefer formal, fallback to default.
 #'     \item \code{"prefer_less"} – Prefer informal, fallback to default.
 #'   }
+#' @param tag_handling Optional. Specifies how to handle XML/HTML tags:
+#'   \itemize{
+#'     \item \code{"xml"} – Treat input as XML and preserve tags.
+#'     \item \code{"html"} – Treat input as HTML and preserve tags.
+#'   }
+#' @param tag_handling_version Optional. Tag handling engine version. Use \code{"v2"} to enable the new algorithm.
 #' @param glossary_id Optional. Glossary ID for custom translation. Must match the language pair and requires \code{source_lang}.
 #'     Use \code{\link{list_glossaries2}} to retrieve available glossaries.
 #' @param auth_key A string representing the authentication key for the DeepL API Free. 
@@ -128,11 +141,12 @@ toEnglish2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserv
 #' 
 toGerman2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserve_formatting = FALSE,
                       get_detect = FALSE, context = NULL, model_type = NULL, formality = NULL, 
+                      tag_handling = NULL, tag_handling_version = NULL, 
                       glossary_id = NULL, auth_key) {
   
   translate2(text = text, target_lang = "DE", source_lang = source_lang, split_sentences = split_sentences,
              preserve_formatting = preserve_formatting, get_detect = get_detect, context = context, 
-             model_type = model_type, formality = formality, glossary_id = glossary_id, auth_key = auth_key)
+             model_type = model_type, formality = formality, tag_handling = tag_handling, tag_handling_version = tag_handling_version, glossary_id = glossary_id, auth_key = auth_key)
   
 }
 
@@ -165,6 +179,12 @@ toGerman2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserve
 #'     \item \code{"prefer_more"} – Prefer formal, fallback to default.
 #'     \item \code{"prefer_less"} – Prefer informal, fallback to default.
 #'   }
+#' @param tag_handling Optional. Specifies how to handle XML/HTML tags:
+#'   \itemize{
+#'     \item \code{"xml"} – Treat input as XML and preserve tags.
+#'     \item \code{"html"} – Treat input as HTML and preserve tags.
+#'   }
+#' @param tag_handling_version Optional. Tag handling engine version. Use \code{"v2"} to enable the new algorithm.
 #' @param glossary_id Optional. Glossary ID for custom translation. Must match the language pair and requires \code{source_lang}.
 #'     Use \code{\link{list_glossaries2}} to retrieve available glossaries.
 #' @param auth_key A string representing the authentication key for the DeepL API Free. 
@@ -197,11 +217,12 @@ toGerman2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserve
 #' 
 toFrench2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserve_formatting = FALSE,
                       get_detect = FALSE, context = NULL, model_type = NULL, formality = NULL, 
+                      tag_handling = NULL, tag_handling_version = NULL, 
                       glossary_id = NULL, auth_key) {
   
   translate2(text = text, target_lang = "FR", source_lang = source_lang, split_sentences = split_sentences,
              preserve_formatting = preserve_formatting, get_detect = get_detect, context = context, 
-             model_type = model_type, formality = formality, glossary_id = glossary_id, auth_key = auth_key)
+             model_type = model_type, formality = formality, tag_handling = tag_handling, tag_handling_version = tag_handling_version, glossary_id = glossary_id, auth_key = auth_key)
   
 }
 
@@ -234,6 +255,12 @@ toFrench2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserve
 #'     \item \code{"prefer_more"} – Prefer formal, fallback to default.
 #'     \item \code{"prefer_less"} – Prefer informal, fallback to default.
 #'   }
+#' @param tag_handling Optional. Specifies how to handle XML/HTML tags:
+#'   \itemize{
+#'     \item \code{"xml"} – Treat input as XML and preserve tags.
+#'     \item \code{"html"} – Treat input as HTML and preserve tags.
+#'   }
+#' @param tag_handling_version Optional. Tag handling engine version. Use \code{"v2"} to enable the new algorithm.
 #' @param glossary_id Optional. Glossary ID for custom translation. Must match the language pair and requires \code{source_lang}.
 #'     Use \code{\link{list_glossaries2}} to retrieve available glossaries.
 #' @param auth_key A string representing the authentication key for the DeepL API Free. 
@@ -266,11 +293,12 @@ toFrench2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserve
 #' 
 toItalian2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserve_formatting = FALSE,
                        get_detect = FALSE, context = NULL, model_type = NULL, formality = NULL, 
+                       tag_handling = NULL, tag_handling_version = NULL, 
                        glossary_id = NULL, auth_key) {
   
   translate2(text = text, target_lang = "IT", source_lang = source_lang, split_sentences = split_sentences,
              preserve_formatting = preserve_formatting, get_detect = get_detect, context = context, 
-             model_type = model_type, formality = formality, glossary_id = glossary_id, auth_key = auth_key)
+             model_type = model_type, formality = formality, tag_handling = tag_handling, tag_handling_version = tag_handling_version, glossary_id = glossary_id, auth_key = auth_key)
   
 }
 
@@ -303,6 +331,12 @@ toItalian2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserv
 #'     \item \code{"prefer_more"} – Prefer formal, fallback to default.
 #'     \item \code{"prefer_less"} – Prefer informal, fallback to default.
 #'   }
+#' @param tag_handling Optional. Specifies how to handle XML/HTML tags:
+#'   \itemize{
+#'     \item \code{"xml"} – Treat input as XML and preserve tags.
+#'     \item \code{"html"} – Treat input as HTML and preserve tags.
+#'   }
+#' @param tag_handling_version Optional. Tag handling engine version. Use \code{"v2"} to enable the new algorithm.
 #' @param glossary_id Optional. Glossary ID for custom translation. Must match the language pair and requires \code{source_lang}.
 #'     Use \code{\link{list_glossaries2}} to retrieve available glossaries.
 #' @param auth_key A string representing the authentication key for the DeepL API Free. 
@@ -335,11 +369,12 @@ toItalian2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserv
 #' 
 toSpanish2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserve_formatting = FALSE,
                        get_detect = FALSE, context = NULL, model_type = NULL, formality = NULL, 
+                       tag_handling = NULL, tag_handling_version = NULL, 
                        glossary_id = NULL, auth_key) {
   
   translate2(text = text, target_lang = "ES", source_lang = source_lang, split_sentences = split_sentences,
              preserve_formatting = preserve_formatting, get_detect = get_detect, context = context, 
-             model_type = model_type, formality = formality, glossary_id = glossary_id, auth_key = auth_key)
+             model_type = model_type, formality = formality, tag_handling = tag_handling, tag_handling_version = tag_handling_version, glossary_id = glossary_id, auth_key = auth_key)
   
 }
 
@@ -372,6 +407,12 @@ toSpanish2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserv
 #'     \item \code{"prefer_more"} – Prefer formal, fallback to default.
 #'     \item \code{"prefer_less"} – Prefer informal, fallback to default.
 #'   }
+#' @param tag_handling Optional. Specifies how to handle XML/HTML tags:
+#'   \itemize{
+#'     \item \code{"xml"} – Treat input as XML and preserve tags.
+#'     \item \code{"html"} – Treat input as HTML and preserve tags.
+#'   }
+#' @param tag_handling_version Optional. Tag handling engine version. Use \code{"v2"} to enable the new algorithm.
 #' @param glossary_id Optional. Glossary ID for custom translation. Must match the language pair and requires \code{source_lang}.
 #'     Use \code{\link{list_glossaries2}} to retrieve available glossaries.
 #' @param auth_key A string representing the authentication key for the DeepL API Free. 
@@ -404,11 +445,12 @@ toSpanish2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserv
 #' 
 toJapanese2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserve_formatting = FALSE,
                         get_detect = FALSE, context = NULL, model_type = NULL, formality = NULL, 
+                        tag_handling = NULL, tag_handling_version = NULL, 
                         glossary_id = NULL, auth_key) {
   
   translate2(text = text, target_lang = "JA", source_lang = source_lang, split_sentences = split_sentences,
              preserve_formatting = preserve_formatting, get_detect = get_detect, context = context, 
-             model_type = model_type, formality = formality, glossary_id = glossary_id, auth_key = auth_key)
+             model_type = model_type, formality = formality, tag_handling = tag_handling, tag_handling_version = tag_handling_version, glossary_id = glossary_id, auth_key = auth_key)
   
 }
 
@@ -441,6 +483,12 @@ toJapanese2 <- function(text, source_lang = NULL, split_sentences = TRUE, preser
 #'     \item \code{"prefer_more"} – Prefer formal, fallback to default.
 #'     \item \code{"prefer_less"} – Prefer informal, fallback to default.
 #'   }
+#' @param tag_handling Optional. Specifies how to handle XML/HTML tags:
+#'   \itemize{
+#'     \item \code{"xml"} – Treat input as XML and preserve tags.
+#'     \item \code{"html"} – Treat input as HTML and preserve tags.
+#'   }
+#' @param tag_handling_version Optional. Tag handling engine version. Use \code{"v2"} to enable the new algorithm.
 #' @param glossary_id Optional. Glossary ID for custom translation. Must match the language pair and requires \code{source_lang}.
 #'     Use \code{\link{list_glossaries2}} to retrieve available glossaries.
 #' @param auth_key A string representing the authentication key for the DeepL API Free. 
@@ -473,11 +521,12 @@ toJapanese2 <- function(text, source_lang = NULL, split_sentences = TRUE, preser
 #' 
 toRussian2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserve_formatting = FALSE,
                        get_detect = FALSE, context = NULL, model_type = NULL, formality = NULL, 
+                       tag_handling = NULL, tag_handling_version = NULL, 
                        glossary_id = NULL, auth_key) {
   
   translate2(text = text, target_lang = "RU", source_lang = source_lang, split_sentences = split_sentences,
              preserve_formatting = preserve_formatting, get_detect = get_detect, context = context, 
-             model_type = model_type, formality = formality, glossary_id = glossary_id, auth_key = auth_key)
+             model_type = model_type, formality = formality, tag_handling = tag_handling, tag_handling_version = tag_handling_version, glossary_id = glossary_id, auth_key = auth_key)
   
 }
 
@@ -510,6 +559,12 @@ toRussian2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserv
 #'     \item \code{"prefer_more"} – Prefer formal, fallback to default.
 #'     \item \code{"prefer_less"} – Prefer informal, fallback to default.
 #'   }
+#' @param tag_handling Optional. Specifies how to handle XML/HTML tags:
+#'   \itemize{
+#'     \item \code{"xml"} – Treat input as XML and preserve tags.
+#'     \item \code{"html"} – Treat input as HTML and preserve tags.
+#'   }
+#' @param tag_handling_version Optional. Tag handling engine version. Use \code{"v2"} to enable the new algorithm.
 #' @param glossary_id Optional. Glossary ID for custom translation. Must match the language pair and requires \code{source_lang}.
 #'     Use \code{\link{list_glossaries2}} to retrieve available glossaries.
 #' @param auth_key A string representing the authentication key for the DeepL API Free. 
@@ -542,11 +597,12 @@ toRussian2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserv
 #' 
 toChinese2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserve_formatting = FALSE,
                        get_detect = FALSE, context = NULL, model_type = NULL, formality = NULL, 
+                       tag_handling = NULL, tag_handling_version = NULL, 
                        glossary_id = NULL, auth_key) {
   
   translate2(text = text, target_lang = "ZH", source_lang = source_lang, split_sentences = split_sentences,
              preserve_formatting = preserve_formatting, get_detect = get_detect, context = context, 
-             model_type = model_type, formality = formality, glossary_id = glossary_id, auth_key = auth_key)
+             model_type = model_type, formality = formality, tag_handling = tag_handling, tag_handling_version = tag_handling_version, glossary_id = glossary_id, auth_key = auth_key)
   
 }
 
@@ -579,6 +635,12 @@ toChinese2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserv
 #'     \item \code{"prefer_more"} – Prefer formal, fallback to default.
 #'     \item \code{"prefer_less"} – Prefer informal, fallback to default.
 #'   }
+#' @param tag_handling Optional. Specifies how to handle XML/HTML tags:
+#'   \itemize{
+#'     \item \code{"xml"} – Treat input as XML and preserve tags.
+#'     \item \code{"html"} – Treat input as HTML and preserve tags.
+#'   }
+#' @param tag_handling_version Optional. Tag handling engine version. Use \code{"v2"} to enable the new algorithm.
 #' @param glossary_id Optional. Glossary ID for custom translation. Must match the language pair and requires \code{source_lang}.
 #'     Use \code{\link{list_glossaries2}} to retrieve available glossaries.
 #' @param auth_key A string representing the authentication key for the DeepL API Free. 
@@ -611,10 +673,11 @@ toChinese2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserv
 #' 
 toPortuguese2 <- function(text, source_lang = NULL, split_sentences = TRUE, preserve_formatting = FALSE,
                           get_detect = FALSE, context = NULL, model_type = NULL, formality = NULL, 
+                          tag_handling = NULL, tag_handling_version = NULL, 
                           glossary_id = NULL, auth_key) {
   
   translate2(text = text, target_lang = "PT", source_lang = source_lang, split_sentences = split_sentences,
              preserve_formatting = preserve_formatting, get_detect = get_detect, context = context, 
-             model_type = model_type, formality = formality, glossary_id = glossary_id, auth_key = auth_key)
+             model_type = model_type, formality = formality, tag_handling = tag_handling, tag_handling_version = tag_handling_version, glossary_id = glossary_id, auth_key = auth_key)
   
 }

@@ -13,6 +13,8 @@ toChinese2(
   context = NULL,
   model_type = NULL,
   formality = NULL,
+  tag_handling = NULL,
+  tag_handling_version = NULL,
   glossary_id = NULL,
   auth_key
 )
@@ -49,6 +51,14 @@ especially for short or ambiguous text. Context is not translated and does not c
   \item \code{"prefer_more"} – Prefer formal, fallback to default.
   \item \code{"prefer_less"} – Prefer informal, fallback to default.
 }}
+
+\item{tag_handling}{Optional. Specifies how to handle XML/HTML tags:
+\itemize{
+  \item \code{"xml"} – Treat input as XML and preserve tags.
+  \item \code{"html"} – Treat input as HTML and preserve tags.
+}}
+
+\item{tag_handling_version}{Optional. Tag handling engine version. Use \code{"v2"} to enable the new algorithm.}
 
 \item{glossary_id}{Optional. Glossary ID for custom translation. Must match the language pair and requires \code{source_lang}.
 Use \code{\link{list_glossaries2}} to retrieve available glossaries.}

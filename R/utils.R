@@ -5,7 +5,8 @@
 #' @noRd
 translate_wh <- function(text, target_lang = "EN", source_lang = NULL, split_sentences = TRUE,
                           preserve_formatting = FALSE, get_detect = FALSE, context = NULL, 
-                          model_type = NULL, formality = NULL, glossary_id = NULL, auth_key) {
+                          model_type = NULL, formality = NULL, glossary_id = NULL, 
+                          tag_handling = NULL, tag_handling_version = NULL, auth_key) {
   
   # Validate and prepare text
   text <- text_check(text)
@@ -13,6 +14,11 @@ translate_wh <- function(text, target_lang = "EN", source_lang = NULL, split_sen
   # Convert logical flags to API-compatible format
   split_sentences <- as.integer(split_sentences)
   preserve_formatting <- as.integer(preserve_formatting)
+
+  if (!is.null(tag_handling_version) && tag_handling_version == "v2" &&
+      identical(model_type, "latency_optimized")) {
+    stop("tag_handling_version = 'v2' is not compatible with model_type = 'latency_optimized'.")
+  }
   
   # Send request to DeepL API
   response <- httr::POST(
@@ -26,7 +32,9 @@ translate_wh <- function(text, target_lang = "EN", source_lang = NULL, split_sen
       split_sentences = as.character(split_sentences),
       preserve_formatting = as.character(preserve_formatting),
       formality = formality,
-      glossary_id = glossary_id
+      glossary_id = glossary_id,
+      tag_handling = tag_handling,
+      tag_handling_version = tag_handling_version
     ),
     encode = "form",
     httr::add_headers("Authorization" = paste("DeepL-Auth-Key", get_key(auth_key)))
@@ -60,7 +68,8 @@ translate_wh <- function(text, target_lang = "EN", source_lang = NULL, split_sen
 #' @noRd
 translate2_wh <- function(text, target_lang = "EN", source_lang = NULL, split_sentences = TRUE,
                           preserve_formatting = FALSE, get_detect = FALSE, context = NULL, 
-                          model_type = NULL, formality = NULL, glossary_id = NULL, auth_key) {
+                          model_type = NULL, formality = NULL, glossary_id = NULL, 
+                          tag_handling = NULL, tag_handling_version = NULL, auth_key) {
   
   # Validate and prepare text
   text <- text_check(text)
@@ -68,6 +77,11 @@ translate2_wh <- function(text, target_lang = "EN", source_lang = NULL, split_se
   # Convert logical flags to API-compatible format
   split_sentences <- as.integer(split_sentences)
   preserve_formatting <- as.integer(preserve_formatting)
+
+  if (!is.null(tag_handling_version) && tag_handling_version == "v2" &&
+      identical(model_type, "latency_optimized")) {
+    stop("tag_handling_version = 'v2' is not compatible with model_type = 'latency_optimized'.")
+  }
   
   # Send request to DeepL API
   response <- httr::POST(
@@ -81,7 +95,9 @@ translate2_wh <- function(text, target_lang = "EN", source_lang = NULL, split_se
       split_sentences = as.character(split_sentences),
       preserve_formatting = as.character(preserve_formatting),
       formality = formality,
-      glossary_id = glossary_id
+      glossary_id = glossary_id,
+      tag_handling = tag_handling,
+      tag_handling_version = tag_handling_version
     ),
     encode = "form",
     httr::add_headers("Authorization" = paste("DeepL-Auth-Key", get_key(auth_key)))

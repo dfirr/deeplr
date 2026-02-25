@@ -34,6 +34,12 @@
 #'     \item \code{"prefer_more"} – Prefer formal, fallback to default.
 #'     \item \code{"prefer_less"} – Prefer informal, fallback to default.
 #'   }
+#' @param tag_handling Optional. Specifies how to handle XML/HTML tags:
+#'   \itemize{
+#'     \item \code{"xml"} – Treat input as XML and preserve tags.
+#'     \item \code{"html"} – Treat input as HTML and preserve tags.
+#'   }
+#' @param tag_handling_version Optional. Tag handling engine version. Use \code{"v2"} to enable the new algorithm.
 #' @param glossary_id Optional. Glossary ID for translation. Must match the language pair and requires \code{source_lang}.
 #'     Use \code{\link{list_glossaries2}} to retrieve IDs.
 #' @param auth_key Character. Your DeepL API authentication key. If missing, the function uses 
@@ -77,7 +83,8 @@
 #' 
 translate2 <- function(text, target_lang = "EN", source_lang = NULL, split_sentences = TRUE,
                        preserve_formatting = FALSE, get_detect = FALSE, context = NULL, 
-                       model_type = NULL, formality = NULL, glossary_id = NULL, auth_key) {
+                       model_type = NULL, formality = NULL, tag_handling = NULL, 
+                       tag_handling_version = NULL, glossary_id = NULL, auth_key) {
 
   # Inputs variables
   if (length(source_lang) == 1) source_lang <- rep(source_lang, length(text))
@@ -100,6 +107,8 @@ translate2 <- function(text, target_lang = "EN", source_lang = NULL, split_sente
           context = context,
           model_type = model_type,
           formality = formality,
+          tag_handling = tag_handling,
+          tag_handling_version = tag_handling_version,
           glossary_id = glossary_id,
           auth_key = auth_key
           )
@@ -117,6 +126,8 @@ translate2 <- function(text, target_lang = "EN", source_lang = NULL, split_sente
             context = context,
             model_type = model_type,
             formality = formality,
+            tag_handling = tag_handling,
+            tag_handling_version = tag_handling_version,
             glossary_id = glossary_id,
             auth_key = auth_key
             )
@@ -139,6 +150,8 @@ translate2 <- function(text, target_lang = "EN", source_lang = NULL, split_sente
           context = context,
           model_type = model_type,
           formality = formality,
+          tag_handling = tag_handling,
+          tag_handling_version = tag_handling_version,
           glossary_id = glossary_id,
           auth_key = auth_key
           )
@@ -149,15 +162,17 @@ translate2 <- function(text, target_lang = "EN", source_lang = NULL, split_sente
           purrr::pmap_chr(
             list(text = text, target_lang = target_lang, source_lang = source_lang),
             translate2_wh,
-            split_sentences = split_sentences,
-            preserve_formatting = preserve_formatting,
-            get_detect = get_detect,
-            context = context,
-            model_type = model_type,
-            formality = formality,
-            glossary_id = glossary_id,
-            auth_key = auth_key
-            )
+          split_sentences = split_sentences,
+          preserve_formatting = preserve_formatting,
+          get_detect = get_detect,
+          context = context,
+          model_type = model_type,
+          formality = formality,
+          tag_handling = tag_handling,
+          tag_handling_version = tag_handling_version,
+          glossary_id = glossary_id,
+          auth_key = auth_key
+          )
         
       }
     
